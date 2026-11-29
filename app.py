@@ -2,20 +2,15 @@ from flask import Flask, request, render_template
 
 app=Flask(__name__)
 @app.route('/')
-def hello_world():
-    name="shreyas"
-    age=12
-    place="maradahalli"
-    first="shreyas"
-    last=" raj"
-    price=10000
-    return render_template("index.html",name=name,age=age,place=place,first=first,last=last,price=price)
+def home():
+    return render_template("index.html")
+
 @app.route("/about")
 def about():
-    return "About me"
+    return render_template("about.html")
 @app.route("/contact")
 def contact():
-    return "Contact me"
+    return render_template("contact.html")
 """int  converter"""
 @app.route("/name/<int:age>")
 def name(age):
