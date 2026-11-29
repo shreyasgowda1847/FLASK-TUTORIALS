@@ -8,20 +8,13 @@
 <header>
     <h1>SHERYAS RAJ</h1>
     <hr>
-    <nav>
-        <a href="/">HOME</a>
-        <a href="/about">ABOUT</a>
-        <a href="/contact">CONTACT</a>
-    </nav>
+    {%include 'components/nav.html' %}
     <hr>
 </header>
 {% block content %}
 
 {% endblock %}
 <hr>
-<footer>
-    copyright@2027
-</footer>
-
+{%include 'components/footer.html' %}
 </body>
 </html>
