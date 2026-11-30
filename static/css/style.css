@@ -1,0 +1,11 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: rgb(252, 88, 0);
+}
+h1{
+    color: black;
+    text-align: center;
+}
+button{
+background-color:red;
+color:white}
