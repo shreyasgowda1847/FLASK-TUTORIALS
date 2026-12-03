@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from pyexpat.errors import messages
 
 app=Flask(__name__)
 @app.route('/')
@@ -8,8 +9,13 @@ def home():
 @app.route("/about")
 def about():
     return render_template("about.html")
-@app.route("/contact")
+@app.route("/contact",methods=["GET","POST"])
 def contact():
+    if request.method=="POST":
+        name=request.form.get("firstname")
+        email=request.form.get("email")
+        messages=request.form.get("message")
+        return f"Name:{name}\n,Email:{email}\n,Messages:{messages}"
     return render_template("contact.html")
 """int  converter"""
 @app.route("/name/<int:age>")
