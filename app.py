@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template,redirect,url_for
 from pyexpat.errors import messages
 
 app=Flask(__name__)
@@ -25,10 +25,11 @@ def contact():
             return "Email is required"
         if not age:
             return "Age is required"
-        return "registration successful"
-
-
+        return redirect(url_for("success"))
     return render_template("contact.html")
+@app.route("/success")
+def success():
+    return "Registration successful"
 """int  converter"""
 @app.route("/name/<int:age>")
 def name(age):
