@@ -1,6 +1,5 @@
 from flask import Flask, request, render_template, redirect, url_for, flash, session
-from pyexpat.errors import messages
-from setuptools.package_index import user_agent
+
 
 app=Flask(__name__)
 app.secret_key="change-this-in-prod"
@@ -80,5 +79,18 @@ def dashboard():
 def logout():
     session.pop("username")
     return "logout successful"
+
+"""404 and 500 error"""
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("404.html"), 404
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    return render_template("500.html"), 500
+# @app.route("/test")
+# def test():
+#     result=10/0
+#     return render_template("test.html",result=result)
 if __name__=='__main__':
     app.run(debug=True)
