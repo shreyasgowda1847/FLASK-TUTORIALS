@@ -1,11 +1,16 @@
 from flask import Flask, request, render_template, redirect, url_for, flash, session
 
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
 app=Flask(__name__)
-app.secret_key="change-this-in-prod"
+UPLOAD_FOLDER="uploads"
+os.makedirs(UPLOAD_FOLDER,exist_ok=True)
+app.secret_key=os.getenv("SECRET_KEY")
 @app.route('/')
 def home():
-    return render_template("index.html")
+    app_name = os.getenv("APP_NAME")
+    return f"welcome {app_name}"
 
 @app.route("/about")
 def about():
@@ -92,5 +97,24 @@ def internal_server_error(error):
 # def test():
 #     result=10/0
 #     return render_template("test.html",result=result)
+
+"""file upload"""
+@app.route("/upload", methods=["GET","POST"])
+def upload():
+    if request.method=="POST":
+        file=request.files.get("file")
+        if not file:
+            return "please select file"
+        if file.filename=="":
+            return "please select file"
+        file.save(os.path.join(UPLOAD_FOLDER,file.filename))
+        return "file uploaded successfully"
+    return render_template("upload.html")
+
+"""environmental variable"""
+@app.route("/check")
+def check():
+    app_name=os.getenv("APP_NAME")
+    return f"welcome {app_name}"
 if __name__=='__main__':
     app.run(debug=True)
