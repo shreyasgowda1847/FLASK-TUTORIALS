@@ -116,5 +116,9 @@ def upload():
 def check():
     app_name=os.getenv("APP_NAME")
     return f"welcome {app_name}"
+
+"""Blueprint"""
+from users.routes import users_bp
+app.register_blueprint(users_bp)
 if __name__=='__main__':
     app.run(debug=True)
